@@ -93,5 +93,15 @@ namespace bevasarlolista
         {
             dataGrid.ItemsSource = termekek;
         }
+
+        private void descendingByPrice(object sender, RoutedEventArgs e)
+        {
+            dataGrid.ItemsSource = termekek.OrderByDescending(t => t.Egysegar);
+        }
+
+        private void dTypeBiggerThan500(object sender, RoutedEventArgs e)
+        {
+            dataGrid.ItemsSource = termekek.Where(t => t.Tipus == "D" && t.Osszesen > 500);
+        }
     }
 }
