@@ -169,5 +169,24 @@ namespace bevasarlolista
                 MessageBox.Show("Nincs 0 Ft-os termék.","Figyelmeztetés", MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
+
+        private void onlyBreads(object sender, RoutedEventArgs e)
+        {
+            dataGrid.ItemsSource = termekek.Where(x=>x.Termek == "Kenyer");
+        }
+
+        private void egyezoAr(object sender, RoutedEventArgs e)
+        {
+            var egyformak = termekek.GroupBy(x => x.Egysegar).Select(g => new{darab=  g.Count()}).Any(z=>z.darab>1);
+
+            if(egyformak == true)
+            {
+                MessageBox.Show("Vannak olyan termékek, amelyekből több van.", "Info", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            else
+            {
+                MessageBox.Show("Nincsenek olyan termékek, amelyekből több van.", "Info", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+        }
     }
 }
