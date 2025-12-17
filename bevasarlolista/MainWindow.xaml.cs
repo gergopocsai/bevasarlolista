@@ -139,5 +139,10 @@ namespace bevasarlolista
         {
             dataGrid.ItemsSource = termekek.Where(t => t.Mennyiseg > 10 && t.Egysegar < 1000);
         }
+
+        private void PriceBT2000ABC(object sender, RoutedEventArgs e)
+        {
+            dataGrid.ItemsSource = termekek.Where(t => t.Osszesen > 2000).OrderBy(t=>t.Termek);
+        }
     }
 }

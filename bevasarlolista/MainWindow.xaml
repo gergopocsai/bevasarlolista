@@ -30,6 +30,7 @@
                     <Button Width="180" Content="B+C típus 1000Ft kisebb" Margin="5" Click="BClessT1000" />
                     <Button Width="180" Content="D típus, nagyobb mint 500 minden egy" Margin="5" Click="bigger500andST" />
                     <Button Width="180" Content=">10db és kisebb 1000Ft" Margin="5" Click="amountMT10PriceLT1000" />
+                    <Button Width="180" Content="Összérték nagyobb 2000 Ft ABC" Margin="5" Click="PriceBT2000ABC" />
                 </WrapPanel>
             </GroupBox>
         </ScrollViewer>
