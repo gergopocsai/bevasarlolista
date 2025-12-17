@@ -134,5 +134,10 @@ namespace bevasarlolista
         {
             dataGrid.ItemsSource = termekek.Where(t => t.Tipus == "D" && t.Egysegar > 500).Select(x => new { Termek = x.Termek, Egysegar = x.Egysegar, Tipus = x.Tipus });
         }
+
+        private void amountMT10PriceLT1000(object sender, RoutedEventArgs e)
+        {
+            dataGrid.ItemsSource = termekek.Where(t => t.Mennyiseg > 10 && t.Egysegar < 1000);
+        }
     }
 }
