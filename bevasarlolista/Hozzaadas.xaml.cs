@@ -33,12 +33,18 @@ namespace bevasarlolista
 
         private void addProduct(object sender, RoutedEventArgs e)
         {
-            ujTermek = new ItemModel(termekNev.Text, int.Parse(mennyiseg.Text), int.Parse(egysegAr.Text), tipus.Text);
+            int mennyiseg_ = 0;
+            int ar_ = 0;
 
-
-
-
-            DialogResult = true;
+            if (termekNev.Text == "" || !int.TryParse(mennyiseg.Text, out mennyiseg_) || !int.TryParse(egysegAr.Text, out ar_) || tipus.SelectedItem == null)
+            {
+                MessageBox.Show("Az összes mezőt ki kell tölteni vagy nem megfelelő adatok a beviteli mezőkben!", "Hiba", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            else
+            {
+                ujTermek = new ItemModel(termekNev.Text, int.Parse(mennyiseg.Text), int.Parse(egysegAr.Text), tipus.Text);
+                DialogResult = true;
+            }
         }
     }
 }
