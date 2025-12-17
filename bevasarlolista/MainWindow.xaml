@@ -26,6 +26,9 @@
                     <Button Width="180" Content="Név + összérték ABC" Margin="5" Click="namePriceABC" />
                     <Button Width="180" Content="Típus db+összérték" Margin="5" Click="tpyedbPrice" />
                     <Button Width="180" Content="Típus átlagár" Margin="5" Click="typeAVG" />
+                    <Button Width="180" Content="Legnagyobb összérték kategóriánként" Margin="5" Click="biggestPriceByCategory" />
+                    <Button Width="180" Content="B+C típus 1000Ft kisebb" Margin="5" Click="BClessT1000" />
+                    <Button Width="180" Content="D típus, nagyobb mint 500 minden egy" Margin="5" Click="bigger500andST" />
                 </WrapPanel>
             </GroupBox>
         </ScrollViewer>

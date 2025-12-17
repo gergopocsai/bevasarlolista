@@ -118,5 +118,21 @@ namespace bevasarlolista
         {
             dataGrid.ItemsSource = termekek.GroupBy(t => t.Tipus).Select(x => new { Tipus = x.Key, Atlagar = (int)(x.Average(y=>y.Osszesen)) });
         }
+
+        private void biggestPriceByCategory(object sender, RoutedEventArgs e)
+        {
+            dataGrid.ItemsSource = termekek.GroupBy(t => t.Tipus).Select(x => new { Tipus = x.Key, Osszar = 
+                x.Max(y=>y.Osszesen)});
+        }
+
+        private void BClessT1000(object sender, RoutedEventArgs e)
+        {
+            dataGrid.ItemsSource = termekek.Where(t => t.Tipus == "B" || t.Tipus == "C").Where(t => t.Osszesen < 1000);
+        }
+
+        private void bigger500andST(object sender, RoutedEventArgs e)
+        {
+            dataGrid.ItemsSource = termekek.Where(t => t.Tipus == "D" && t.Egysegar > 500).Select(x => new { Termek = x.Termek, Egysegar = x.Egysegar, Tipus = x.Tipus });
+        }
     }
 }
