@@ -5,8 +5,19 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:bevasarlolista"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="Bevásárlólista" Height="600" Width="800">
     <Grid>
-
+        <Grid.RowDefinitions>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="1*"/>
+        </Grid.RowDefinitions>
+        <DataGrid Grid.Row="0" x:Name="dataGrid"/>
+        <ScrollViewer Grid.Row="1">           
+            <GroupBox Header="Termékek" Margin="10">
+                <WrapPanel Margin="5">
+                    <Button Width="180" Content="Hozzáadás" Margin="5"/>
+                </WrapPanel>
+            </GroupBox>
+        </ScrollViewer>
     </Grid>
 </Window>
