@@ -24,6 +24,8 @@
                     <Button Width="180" Content="Ár szerint csökkenő" Margin="5" Click="descendingByPrice" />
                     <Button Width="180" Content="Minden D típus > 500" Margin="5" Click="dTypeBiggerThan500" />
                     <Button Width="180" Content="Név + összérték ABC" Margin="5" Click="namePriceABC" />
+                    <Button Width="180" Content="Típus db+összérték" Margin="5" Click="tpyedbPrice" />
+                    <Button Width="180" Content="Típus átlagár" Margin="5" Click="typeAVG" />
                 </WrapPanel>
             </GroupBox>
         </ScrollViewer>

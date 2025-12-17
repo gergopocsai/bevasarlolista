@@ -106,8 +106,17 @@ namespace bevasarlolista
 
         private void namePriceABC(object sender, RoutedEventArgs e)
         {
-            dataGrid.ItemsSource = termekek.OrderBy(t => t.Termek).Select(x => new { Nev = x.Termek, Ar = x.Osszesen });
+            dataGrid.ItemsSource = termekek.OrderBy(t => t.Termek).Select(x => new { Nev = x.Termek, Ar = x.Osszesen });        
+        }
 
+        private void tpyedbPrice(object sender, RoutedEventArgs e)
+        {
+            dataGrid.ItemsSource = termekek.GroupBy(t => t.Tipus).Select(x => new { Tipus = x.Key, Darab = x.Count(), Osszertek = x.Sum(y=>y.Osszesen) });
+        }
+
+        private void typeAVG(object sender, RoutedEventArgs e)
+        {
+            dataGrid.ItemsSource = termekek.GroupBy(t => t.Tipus).Select(x => new { Tipus = x.Key, Atlagar = (int)(x.Average(y=>y.Osszesen)) });
         }
     }
 }
