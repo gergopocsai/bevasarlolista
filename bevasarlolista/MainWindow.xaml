@@ -37,6 +37,8 @@
                     <Button Width="180" Content="Van-e 0Ft-os termék" Margin="5" Click="isProductWithPrice0" />
                     <Button Width="180" Content="Csak kenyerek" Margin="5" Click="onlyBreads" />
                     <Button Width="180" Content="Egyező ár" Margin="5" Click="egyezoAr" />
+                    <TextBox x:Name="textBox" Width="180" Margin="5" TextChanged="Valtozas"></TextBox>
+                    <Button Content="Egyező termékek" Width="180" Margin="5" Click="egyezo"/>
                 </WrapPanel>
             </GroupBox>
         </ScrollViewer>

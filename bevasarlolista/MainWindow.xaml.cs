@@ -188,5 +188,17 @@ namespace bevasarlolista
                 MessageBox.Show("Nincsenek olyan termékek, amelyekből több van.", "Info", MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
+        private void Valtozas(object sender, TextChangedEventArgs e)
+        {
+            dataGrid.ItemsSource = termekek.Where(t => t.Termek.ToLower().Contains(textBox.Text.ToLower())).ToList();
+        }
+
+        private void egyezo(object sender, RoutedEventArgs e)
+        {
+            dataGrid.ItemsSource = termekek
+                .GroupBy(t => t.Termek)
+                .Where(t => t.Count() > 1)
+                .SelectMany(t => t);
+        }
     }
 }
