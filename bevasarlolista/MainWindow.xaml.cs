@@ -63,5 +63,35 @@ namespace bevasarlolista
                 dataGrid.Items.Refresh();
             }
         }
+
+        private void delete(object sender, RoutedEventArgs e)
+        {
+            if(dataGrid.SelectedItem != null && dataGrid.SelectedItem is ItemModel)
+            {
+                termekek.Remove((ItemModel)dataGrid.SelectedItem);
+                dataGrid.ItemsSource = termekek;
+                dataGrid.Items.Refresh();
+            }
+        }
+
+        private void Aexpensives(object sender, RoutedEventArgs e)
+        {
+            dataGrid.ItemsSource = termekek.Where(t => t.Tipus == "A").OrderByDescending(t => t.Osszesen).Take(3);
+        }
+
+        private void top5Price(object sender, RoutedEventArgs e)
+        {
+            dataGrid.ItemsSource = termekek.OrderByDescending(t => t.Osszesen).Take(5);
+        }
+
+        private void amountMoreThan1(object sender, RoutedEventArgs e)
+        {
+            dataGrid.ItemsSource = termekek.Where(t => t.Mennyiseg > 1).Select(x=>new { Nev = x.Termek, Mennyiseg = x.Mennyiseg});
+        }
+
+        private void loadDatas(object sender, RoutedEventArgs e)
+        {
+            dataGrid.ItemsSource = termekek;
+        }
     }
 }

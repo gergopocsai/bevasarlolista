@@ -11,11 +11,16 @@
             <RowDefinition Height="1*"/>
             <RowDefinition Height="1*"/>
         </Grid.RowDefinitions>
-        <DataGrid Grid.Row="0" x:Name="dataGrid" ColumnWidth="*"/>
+        <DataGrid Grid.Row="0" x:Name="dataGrid" ColumnWidth="*" />
         <ScrollViewer Grid.Row="1">           
             <GroupBox Header="Termékek" Margin="10">
                 <WrapPanel Margin="5">
+                    <Button Width="180" Content="Adatok betöltése" Margin="5" Click="loadDatas" />
                     <Button Width="180" Content="Hozzáadás" Margin="5" Click="openAdd" />
+                    <Button Width="180" Content="Törlés" Margin="5" Click="delete" />
+                    <Button Width="180" Content="A típus 3 legdrágább" Margin="5" Click="Aexpensives" />
+                    <Button Width="180" Content="Top 5 összérték szerint" Margin="5" Click="top5Price" />
+                    <Button Width="180" Content="Mennyiség nagyobb mint 1" Margin="5" Click="amountMoreThan1" />
                 </WrapPanel>
             </GroupBox>
         </ScrollViewer>
