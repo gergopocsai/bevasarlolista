@@ -159,5 +159,15 @@ namespace bevasarlolista
         {
             dataGrid.ItemsSource = termekek.GroupBy(t => t.Tipus).Select(x => new { Kategoria = x.Key, Darab = x.Count() });
         }
+
+        private void isProductWithPrice0(object sender, RoutedEventArgs e)
+        {
+
+            dataGrid.ItemsSource = termekek.Where(t => t.Egysegar == 0);
+            if(dataGrid.Items.Count == 0)
+            {
+                MessageBox.Show("Nincs 0 Ft-os termék.","Figyelmeztetés", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+        }
     }
 }

@@ -34,6 +34,7 @@
                     <Button Width="180" Content="Terméknév + típus" Margin="5" Click="nameType" />
                     <Button Width="180" Content="Legértékesebb termék típusonként" Margin="5" Click="highestPriceByType" />
                     <Button Width="180" Content="Összesített darabszám kategóriánként" Margin="5" Click="sumAmountByType" />
+                    <Button Width="180" Content="Van-e 0Ft-os termék" Margin="5" Click="isProductWithPrice0" />
                 </WrapPanel>
             </GroupBox>
         </ScrollViewer>
