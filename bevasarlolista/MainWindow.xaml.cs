@@ -149,5 +149,15 @@ namespace bevasarlolista
         {
             dataGrid.ItemsSource = termekek.Select(x => new { Termek = x.Termek, Tipus = x.Tipus });
         }
+
+        private void highestPriceByType(object sender, RoutedEventArgs e)
+        {
+            dataGrid.ItemsSource = termekek.GroupBy(t => t.Tipus).Select(x => x.OrderByDescending(item => item.Egysegar).First()).Select(item => new { item.Termek, item.Tipus, item.Egysegar });
+        }
+
+        private void sumAmountByType(object sender, RoutedEventArgs e)
+        {
+            dataGrid.ItemsSource = termekek.GroupBy(t => t.Tipus).Select(x => new { Kategoria = x.Key, Darab = x.Count() });
+        }
     }
 }

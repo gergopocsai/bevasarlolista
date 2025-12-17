@@ -32,6 +32,8 @@
                     <Button Width="180" Content=">10db és kisebb 1000Ft" Margin="5" Click="amountMT10PriceLT1000" />
                     <Button Width="180" Content="Összérték nagyobb 2000 Ft ABC" Margin="5" Click="PriceBT2000ABC" />
                     <Button Width="180" Content="Terméknév + típus" Margin="5" Click="nameType" />
+                    <Button Width="180" Content="Legértékesebb termék típusonként" Margin="5" Click="highestPriceByType" />
+                    <Button Width="180" Content="Összesített darabszám kategóriánként" Margin="5" Click="sumAmountByType" />
                 </WrapPanel>
             </GroupBox>
         </ScrollViewer>
