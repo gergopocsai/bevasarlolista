@@ -11,7 +11,7 @@
             <RowDefinition Height="1*"/>
             <RowDefinition Height="1*"/>
         </Grid.RowDefinitions>
-        <DataGrid Grid.Row="0" x:Name="dataGrid" ColumnWidth="*" />
+        <DataGrid Grid.Row="0" x:Name="dataGrid" ColumnWidth="*" SelectionChanged="dataGrid_SelectionChanged" ></DataGrid>
         <ScrollViewer Grid.Row="1">           
             <GroupBox Header="Termékek" Margin="10">
                 <WrapPanel Margin="5">
@@ -39,6 +39,10 @@
                     <Button Width="180" Content="Egyező ár" Margin="5" Click="egyezoAr" />
                     <TextBox x:Name="textBox" Width="180" Margin="5" TextChanged="Valtozas"></TextBox>
                     <Button Content="Egyező termékek" Width="180" Margin="5" Click="egyezo"/>
+                    <ProgressBar x:Name="priceProgressBar" Width="100" Height="20" Margin="10" Value="0"/>
+                    <Button Content="Nem C kategóriás" Width="150" Margin="5" Click="nemc"/>
+                    <Button Content="Név hossz szerinti termékek" Width="150" Margin="5" Click="nevHosszSzerint"/>
+                    <Button Content="A tipus Össz ár" Width="150" Margin="5" Click="aTipusOsszAr"/>
                 </WrapPanel>
             </GroupBox>
         </ScrollViewer>

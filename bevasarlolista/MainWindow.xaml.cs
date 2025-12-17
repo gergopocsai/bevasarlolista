@@ -51,6 +51,8 @@ namespace bevasarlolista
             termekek.Add(new ItemModel("Tej", 12, 400, "A"));
             termekek.Add(new ItemModel("Sajt", 5, 1500, "D"));
             dataGrid.ItemsSource = termekek;
+            priceProgressBar.Minimum = termekek.Min(x => x.Egysegar);
+            priceProgressBar.Maximum = termekek.Max(x => x.Egysegar);
         }
 
         private void openAdd(object sender, RoutedEventArgs e)
@@ -199,6 +201,38 @@ namespace bevasarlolista
                 .GroupBy(t => t.Termek)
                 .Where(t => t.Count() > 1)
                 .SelectMany(t => t);
+        }
+
+        private void dataGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (dataGrid.SelectedItem is ItemModel selectedItem)
+            {
+
+                priceProgressBar.Value = selectedItem.Egysegar;
+            }
+        }
+
+        private void nemc(object sender, RoutedEventArgs e)
+        {
+            dataGrid.ItemsSource = termekek.Where(t => t.Tipus != "C");
+        }
+
+        private void nevHosszSzerint(object sender, RoutedEventArgs e)
+        {
+            dataGrid.ItemsSource = termekek.OrderBy(x => x.Termek.Length);
+        }
+
+        private void aTipusOsszAr(object sender, RoutedEventArgs e)
+        {
+            dataGrid.ItemsSource = termekek
+                .Where(t => t.Tipus == "A")
+                .OrderBy(t => t.Termek)
+                .Select(t => new
+                {
+                    Kategória = t.Tipus,
+                    Név = t.Termek,
+                    Összes = t.Osszesen
+                });
         }
     }
 }
