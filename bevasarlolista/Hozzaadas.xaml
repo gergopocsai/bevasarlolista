@@ -1,0 +1,40 @@
+﻿<Window x:Class="bevasarlolista.Hozzaadas"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:bevasarlolista"
+        mc:Ignorable="d"
+        Title="Új termék" Height="250" Width="300">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="2*"/>
+        </Grid.RowDefinitions>
+
+        <Label Content="Termék: " VerticalAlignment="Center" Margin="5,0,5,0" Grid.ColumnSpan="2"/>
+        <TextBox Grid.Row="0" x:Name="termekNev" HorizontalAlignment="Left" Width="200" Height="20" Margin="95,10,0,9" Grid.ColumnSpan="2"/>
+
+        <Label Grid.Row="1" Content="Mennyiség: " VerticalAlignment="Center" Margin="5,0,5,0" Grid.ColumnSpan="2"/>
+        <TextBox Grid.Row="1" x:Name="mennyiseg" HorizontalAlignment="Left" Width="200" Height="20" Margin="95,10,0,9" Grid.ColumnSpan="2"/>
+
+        <Label Grid.Row="2" Content="Egségár: " VerticalAlignment="Center" Margin="5,0,5,0" Grid.ColumnSpan="2"/>
+        <TextBox Grid.Row="2" x:Name="egysegAr" HorizontalAlignment="Left" Width="200" Height="20" Margin="95,10,0,9" Grid.ColumnSpan="2"/>
+
+        <Label Grid.Row="3" Content="Típus: " VerticalAlignment="Center" Margin="5,0,5,0" Grid.ColumnSpan="2"/>
+        <ComboBox Grid.Row="3" HorizontalAlignment="Left" Width="200" Height="20" Margin="95,10,0,9" Grid.ColumnSpan="2">
+            <ComboBoxItem Content="A"/>
+            <ComboBoxItem Content="B"/>
+            <ComboBoxItem Content="C"/>
+            <ComboBoxItem Content="D"/>
+        </ComboBox>
+
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+            <Button Content="OK" Width="80" Height="30" Margin="5"/>
+            <Button Content="Mégse" Width="80" Height="30" Margin="5"/>
+        </StackPanel>
+    </Grid>
+</Window>
