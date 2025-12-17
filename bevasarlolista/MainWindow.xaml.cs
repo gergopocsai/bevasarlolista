@@ -144,5 +144,10 @@ namespace bevasarlolista
         {
             dataGrid.ItemsSource = termekek.Where(t => t.Osszesen > 2000).OrderBy(t=>t.Termek);
         }
+
+        private void nameType(object sender, RoutedEventArgs e)
+        {
+            dataGrid.ItemsSource = termekek.Select(x => new { Termek = x.Termek, Tipus = x.Tipus });
+        }
     }
 }
