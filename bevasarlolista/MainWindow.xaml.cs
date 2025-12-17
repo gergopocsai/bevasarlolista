@@ -52,5 +52,16 @@ namespace bevasarlolista
             termekek.Add(new ItemModel("Sajt", 5, 1500, "D"));
             dataGrid.ItemsSource = termekek;
         }
+
+        private void openAdd(object sender, RoutedEventArgs e)
+        {
+            var ujtermek = new Hozzaadas();
+            if (ujtermek.ShowDialog() == true)
+            {
+                termekek.Add(ujtermek.ujTermek);
+                dataGrid.ItemsSource =termekek;
+                dataGrid.Items.Refresh();
+            }
+        }
     }
 }

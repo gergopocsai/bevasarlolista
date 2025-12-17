@@ -19,9 +19,26 @@ namespace bevasarlolista
     /// </summary>
     public partial class Hozzaadas : Window
     {
+        public ItemModel ujTermek;
+
         public Hozzaadas()
         {
             InitializeComponent();
+        }
+
+        private void closeWindow(object sender, RoutedEventArgs e)
+        {
+            DialogResult = false;
+        }
+
+        private void addProduct(object sender, RoutedEventArgs e)
+        {
+            ujTermek = new ItemModel(termekNev.Text, int.Parse(mennyiseg.Text), int.Parse(egysegAr.Text), tipus.Text);
+
+
+
+
+            DialogResult = true;
         }
     }
 }

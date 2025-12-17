@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:bevasarlolista"
         mc:Ignorable="d"
-        Title="Új termék" Height="250" Width="300">
+        Title="Új termék" Height="300" Width="300">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="1*"/>
@@ -15,17 +15,17 @@
             <RowDefinition Height="2*"/>
         </Grid.RowDefinitions>
 
-        <Label Content="Termék: " VerticalAlignment="Center" Margin="5,0,5,0" Grid.ColumnSpan="2"/>
-        <TextBox Grid.Row="0" x:Name="termekNev" HorizontalAlignment="Left" Width="200" Height="20" Margin="95,10,0,9" Grid.ColumnSpan="2"/>
+        <Label Content="Termék: " VerticalAlignment="Center" Margin="5,0,5,0" />
+        <TextBox Grid.Row="0" x:Name="termekNev" HorizontalAlignment="Right" Width="180" Height="20"/>
 
-        <Label Grid.Row="1" Content="Mennyiség: " VerticalAlignment="Center" Margin="5,0,5,0" Grid.ColumnSpan="2"/>
-        <TextBox Grid.Row="1" x:Name="mennyiseg" HorizontalAlignment="Left" Width="200" Height="20" Margin="95,10,0,9" Grid.ColumnSpan="2"/>
+        <Label Grid.Row="1" Content="Mennyiség: " VerticalAlignment="Center" Margin="5,0,5,0" />
+        <TextBox Grid.Row="1" x:Name="mennyiseg" HorizontalAlignment="Right" Width="180" Height="20"/>
 
-        <Label Grid.Row="2" Content="Egségár: " VerticalAlignment="Center" Margin="5,0,5,0" Grid.ColumnSpan="2"/>
-        <TextBox Grid.Row="2" x:Name="egysegAr" HorizontalAlignment="Left" Width="200" Height="20" Margin="95,10,0,9" Grid.ColumnSpan="2"/>
+        <Label Grid.Row="2" Content="Egységár: " VerticalAlignment="Center" Margin="5,0,5,0" />
+        <TextBox Grid.Row="2" x:Name="egysegAr" HorizontalAlignment="Right" Width="180" Height="20"/>
 
-        <Label Grid.Row="3" Content="Típus: " VerticalAlignment="Center" Margin="5,0,5,0" Grid.ColumnSpan="2"/>
-        <ComboBox Grid.Row="3" HorizontalAlignment="Left" Width="200" Height="20" Margin="95,10,0,9" Grid.ColumnSpan="2">
+        <Label Grid.Row="3" Content="Típus: " VerticalAlignment="Center" Margin="5,0,5,0" />
+        <ComboBox Grid.Row="3" x:Name="tipus" HorizontalAlignment="Right" SelectedIndex="0" Width="180" Height="20">
             <ComboBoxItem Content="A"/>
             <ComboBoxItem Content="B"/>
             <ComboBoxItem Content="C"/>
@@ -33,8 +33,8 @@
         </ComboBox>
 
         <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-            <Button Content="OK" Width="80" Height="30" Margin="5"/>
-            <Button Content="Mégse" Width="80" Height="30" Margin="5"/>
+            <Button Content="OK" Width="80" Height="30" Margin="5" Click="addProduct" />
+            <Button Content="Mégse" Width="80" Height="30" Margin="5" Click="closeWindow"/>
         </StackPanel>
     </Grid>
 </Window>
