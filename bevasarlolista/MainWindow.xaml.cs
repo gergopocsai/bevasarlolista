@@ -103,5 +103,11 @@ namespace bevasarlolista
         {
             dataGrid.ItemsSource = termekek.Where(t => t.Tipus == "D" && t.Osszesen > 500);
         }
+
+        private void namePriceABC(object sender, RoutedEventArgs e)
+        {
+            dataGrid.ItemsSource = termekek.OrderBy(t => t.Termek).Select(x => new { Nev = x.Termek, Ar = x.Osszesen });
+
+        }
     }
 }

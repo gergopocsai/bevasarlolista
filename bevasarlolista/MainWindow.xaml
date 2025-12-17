@@ -23,6 +23,7 @@
                     <Button Width="180" Content="Mennyiség nagyobb mint 1" Margin="5" Click="amountMoreThan1" />
                     <Button Width="180" Content="Ár szerint csökkenő" Margin="5" Click="descendingByPrice" />
                     <Button Width="180" Content="Minden D típus > 500" Margin="5" Click="dTypeBiggerThan500" />
+                    <Button Width="180" Content="Név + összérték ABC" Margin="5" Click="namePriceABC" />
                 </WrapPanel>
             </GroupBox>
         </ScrollViewer>
